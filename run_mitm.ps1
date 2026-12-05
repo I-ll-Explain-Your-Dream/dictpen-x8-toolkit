@@ -207,6 +207,17 @@ try {
         }
         if (Test-Path $devFile) {
             Write-Log ("device profile: " + ((Get-Content -Path $devFile -Raw -Encoding UTF8) -replace "\s+", " "))
+            Write-Log "reloading mitm to apply device profile"
+            if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue }
+            Start-Sleep -Milliseconds 600
+            $proc = Start-Process -FilePath $py -ArgumentList "`"$dir\mitm.py`" 443" -PassThru -WindowStyle Hidden
+            Write-Log "mitm pid=$($proc.Id)"
+            Start-Sleep -Seconds 2
+            if ($proc.HasExited) {
+                Write-Log "ERROR: mitm exited after reload, see mitm.log"
+                return
+            }
+            Write-Log "mitm reloaded with device profile"
         } else {
             Write-Log "还没采集到，继续用设备即可，第一次 AI 请求时会自动记录"
         }

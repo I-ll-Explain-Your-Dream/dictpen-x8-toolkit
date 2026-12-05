@@ -1,0 +1,12 @@
+config.json
+targets.json
+hosts.json
+device.json
+video_map.json
+persona.txt
+logs/
+*.log
+*.mp4
+hosts.new.tmp
+__pycache__/
+*.pyc

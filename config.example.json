@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "base_url": "https://api.xiaomimimo.com/v1",
+  "api_key": "",
+  "model": "mimo-v2.6-flash",
+  "system_prompt": "你是一位耐心的中学老师，用简洁的中文回答，不要用表格和 emoji。",
+  "max_tokens": 1500,
+  "image_prompt": "看看这张图，把图里的内容读懂：说说图里是什么、在讲什么。不要解题，不要给答案。",
+  "video_enabled": true
+}

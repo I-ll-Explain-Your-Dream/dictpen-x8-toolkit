@@ -77,13 +77,31 @@ function Get-HotspotIp {
     return $null
 }
 
+"=== start $(Get-Date -Format o) ===" | Set-Content -Path $log -Encoding utf8
+
+# first run: create config.json / targets.json from the shipped examples
+foreach ($pair in @(@("config.example.json", "config.json"), @("targets.example.json", "targets.json"))) {
+    $example = Join-Path $dir $pair[0]
+    $target = Join-Path $dir $pair[1]
+    if (-not (Test-Path $target) -and (Test-Path $example)) {
+        Copy-Item $example $target -Force
+        Write-Log "created $($pair[1]) (edit it if needed)"
+    }
+}
+
+$cfgPath = Join-Path $dir "config.json"
+try {
+    $cfgCheck = Get-Content $cfgPath -Raw | ConvertFrom-Json
+    if (-not $cfgCheck.api_key) {
+        Write-Log "提示：config.json 里 api_key 为空 —— AI 接管关闭，视频替换仍然可用"
+    }
+} catch { }
+
 $targetsFile = Join-Path $dir "targets.json"
 if (-not (Test-Path $targetsFile)) { $targetsFile = Join-Path $dir "targets.example.json" }
 $targets = Get-Content $targetsFile -Raw | ConvertFrom-Json
 $aiHosts = @($targets.ai_hosts)
 $cdnHosts = @($targets.cdn_hosts)
-
-"=== start $(Get-Date -Format o) ===" | Set-Content -Path $log -Encoding utf8
 
 if (-not (Test-Path $py)) {
     Write-Log "ERROR: python not found at $py"

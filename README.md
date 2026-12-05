@@ -54,8 +54,10 @@ powershell -ExecutionPolicy Bypass -File run_mitm.ps1 -GatewayIp 192.168.137.1
 
 ## 视频
 
-- 四个视频：把 `video1.mp4` ~ `video4.mp4` 放进 `videos\`，按请求顺序一一绑定；
-- 单个视频：只放根目录 `video.mp4`，所有位置都用它；
+设备「深度答疑」里试看的四段视频，对应的就是 `video1.mp4` ~ `video4.mp4`（按请求先后一一绑定）。
+
+- 四段各不相同：把 `video1.mp4` ~ `video4.mp4` 都放进 `videos\`；
+- 四段都播同一个：只放根目录 `video.mp4`；
 - 映射记录在 `video_map.json`，删掉它可重新分配。
 
 建议 H.264 + AAC 的 MP4。

@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Continue"
+﻿$ErrorActionPreference = "Continue"
 $dir = $PSScriptRoot
 $hosts = "$env:SystemRoot\System32\drivers\etc\hosts"
 $MB = "# pen-x8 begin"

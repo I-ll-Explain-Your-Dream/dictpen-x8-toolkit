@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$GatewayIp = ""
 )
 
@@ -91,15 +91,15 @@ foreach ($pair in @(@("config.example.json", "config.json"), @("targets.example.
 
 $cfgPath = Join-Path $dir "config.json"
 try {
-    $cfgCheck = Get-Content $cfgPath -Raw | ConvertFrom-Json
-    if (-not $cfgCheck.api_key) {
+    $cfgText = [System.IO.File]::ReadAllText($cfgPath, [System.Text.Encoding]::UTF8)
+    if ($cfgText -match '"api_key"\s*:\s*""') {
         Write-Log "提示：config.json 里 api_key 为空 —— AI 接管关闭，视频替换仍然可用"
     }
 } catch { }
 
 $targetsFile = Join-Path $dir "targets.json"
 if (-not (Test-Path $targetsFile)) { $targetsFile = Join-Path $dir "targets.example.json" }
-$targets = Get-Content $targetsFile -Raw | ConvertFrom-Json
+$targets = Get-Content -Path $targetsFile -Raw -Encoding UTF8 | ConvertFrom-Json
 $aiHosts = @($targets.ai_hosts)
 $cdnHosts = @($targets.cdn_hosts)
 
@@ -206,7 +206,7 @@ try {
             Start-Sleep -Seconds 2
         }
         if (Test-Path $devFile) {
-            Write-Log ("device profile: " + ((Get-Content $devFile -Raw) -replace "\s+", " "))
+            Write-Log ("device profile: " + ((Get-Content -Path $devFile -Raw -Encoding UTF8) -replace "\s+", " "))
         } else {
             Write-Log "还没采集到，继续用设备即可，第一次 AI 请求时会自动记录"
         }

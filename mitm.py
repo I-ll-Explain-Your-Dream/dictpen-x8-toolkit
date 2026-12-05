@@ -287,7 +287,7 @@ def handle_ai(tls, head, hdrs, body, sid):
     if not CFG.get("api_key"):
         return False
 
-    if scene == "dayiPracticePhoto" and image:
+    if image:  # 拍照、扫描头扫图等任何带图的场景都走这里
         user_content = [
             {"type": "text", "text": CFG.get("image_prompt", "把图片里的文字完整读出来，按原样输出。")},
             {"type": "image_url",

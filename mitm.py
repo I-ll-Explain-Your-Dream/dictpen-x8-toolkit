@@ -1,4 +1,4 @@
-import socket, ssl, threading, os, json, sys, datetime, uuid, re, http.client, base64, glob
+﻿import socket, ssl, threading, os, json, sys, datetime, uuid, re, http.client, base64, glob
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 CERT = os.path.join(DIR, "cert.pem")
@@ -269,6 +269,15 @@ def remember_device(fields):
         logline(f"device save failed: {e}")
 
 
+def clean_question(q):
+    """Strip the dictionary "explain from a study angle" wrapper, keep only the looked-up text."""
+    t = (q or "").strip()
+    if "学习的角度来解释这句话" in t:
+        m = re.search(r"[“\"「『](.+?)[”\"」』]", t)
+        if m:
+            return m.group(1).strip()
+    return t
+
 def handle_ai(tls, head, hdrs, body, sid):
     fields, files = parse_multipart(body, hdrs.get("content-type", ""))
     scene = (fields.get("messageScene") or "dayiPracticeAsk").strip()
@@ -297,8 +306,8 @@ def handle_ai(tls, head, hdrs, body, sid):
         img_tokens = int(CFG.get("image_max_tokens", 1200))
         no_think = True
         label = f"[image {len(image)}B]"
-    elif scene == "dayiPracticeAsk" and question:
-        user_content = question
+    elif question:
+        user_content = clean_question(question)
         sys_prompt = None
         img_tokens = None
         no_think = False

@@ -31,7 +31,7 @@ powershell -ExecutionPolicy Bypass -File run_mitm.ps1 -GatewayIp 192.168.137.1
 
 ## 使用
 
-1. 复制两份配置：
+1. 复制两份配置，**请在targets.json里修改链接地址内涵的***！
    ```
    copy config.example.json config.json
    copy targets.example.json targets.json
@@ -43,14 +43,8 @@ powershell -ExecutionPolicy Bypass -File run_mitm.ps1 -GatewayIp 192.168.137.1
 
 ## 首次运行
 
-第一次启动时，控制台会提示：
-
-```
-首次运行：请在设备上向小P提一个问题，用于记录设备信息（型号 / SN / 屏幕）
-```
-
-在设备上随便问一句即可，脚本会从这次请求里读出设备信息写进 `device.json`
-（只存在本地、已 gitignore，不会进仓库）。采集到之后就不再提示。
+第一次启动时，控制台会提示首次运行，在设备上随便问一句即可，脚本会从这次请求里读出设备信息写进 `device.json`
+（只存在本地）。采集到之后就不再提示。
 
 ## 视频
 

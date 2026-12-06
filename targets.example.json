@@ -1,11 +1,11 @@
 {
   "ai_hosts": [
-    "dictpen-server.youdao.com",
-    "hardware-wrapper-server.youdao.com",
-    "dict.youdao.com",
-    "rlogs.youdao.com"
+    "dictpen-server.yo**ao.com",
+    "hardware-wrapper-server.yo**ao.com",
+    "dict.yo**ao.com",
+    "rlogs.yo**ao.com"
   ],
   "cdn_hosts": [
-    "ydhardwarecommon.nosdn.127.net"
+    "ydhardwarecommon.nosdn.***.net"
   ]
 }
